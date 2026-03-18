@@ -51,4 +51,13 @@ export class VoteService {
     }
     return response.json();
   }
+
+  async castVote(optionId: number): Promise<void> {
+    const response = await fetch(`${this.baseUrl}/cast/${optionId}`, {
+      method: 'POST'
+    });
+    if (!response.ok) {
+      throw new Error('Failed to cast vote');
+    }
+  }
 }

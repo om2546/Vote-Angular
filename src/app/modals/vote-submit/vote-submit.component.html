@@ -1,0 +1,43 @@
+<div class="modal-header">
+	<h4 class="modal-title fw-semibold">Summary {{ vote.topic }}</h4>
+	<button type="button" class="btn-close" (click)="activeModal.dismiss()"></button>
+</div>
+<div class="modal-body">
+    <p class="text-muted mb-4">
+		Total votes: <strong>{{ totalVotes }}</strong>
+	</p>
+    <div *ngIf="totalVotes === 0" class="alert alert-info">
+        No votes have been cast yet.
+    </div>
+    
+	<div *ngFor="let option of voteItem.voteOptions" class="mb-3">
+        <div class="d-flex justify-content-between mb-1">
+            <div class="form-check">
+                <input
+                    class="form-check-input"
+                    type="radio"
+                    name="voteOption"
+                    [checked]="selectedOptionId === option.id"
+                    (change)="selectOption(option.id)">
+                <label class="form-check-label">{{ option.option }}</label>
+            </div>
+            <span>{{ option.voteCount }} votes ({{ getPercentage(option.voteCount) | number:'1.0-2' }}%)</span>
+        </div>
+        <ngb-progressbar [value]="getPercentage(option.voteCount)" type="info" height="20px"></ngb-progressbar>
+    </div>
+
+    <div *ngIf="submitError" class="alert alert-danger mt-3">
+        {{ submitError }}
+    </div>
+
+    <div class="d-grid mt-4">
+        <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="selectedOptionId === null || isSubmitting"
+            (click)="submitVote()">
+            Submit Vote
+        </button>
+    </div>
+</div>
+
