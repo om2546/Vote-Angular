@@ -22,4 +22,17 @@ export class VoteService {
   private readonly baseUrl = 'https://localhost:7030/api/vote';
   constructor() { }
 
+  async createVote(data: { topic: string; description: string; voteOptions: any }): Promise<VoteItem> {
+    const response = await fetch(this.baseUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) {
+      throw new Error('Failed to create vote');
+    }
+    return response.json();
+  }
 }
