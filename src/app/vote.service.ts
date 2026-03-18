@@ -43,4 +43,12 @@ export class VoteService {
     }
     return response.json();
   }
+
+  async getVoteById(id: number): Promise<VoteItem> {
+    const response = await fetch(`${this.baseUrl}/${id}`);
+    if (!response.ok) {
+      throw new Error('Failed to fetch vote');
+    }
+    return response.json();
+  }
 }
