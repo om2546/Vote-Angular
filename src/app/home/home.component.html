@@ -1,0 +1,30 @@
+<div class="container py-5">
+    <h1 class="mb-4">Vote</h1>
+    <div class="list-group">
+        <div class="list-group-item mb-4" *ngFor="let vote of voteItems" style="border-top: 1px solid #dee2e6;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="flex-grow-1" (click)="showVoteDescription(vote)" style="cursor: pointer;">
+                    <h5 class="mb-0">{{ vote.topic }}</h5>
+                </div>
+
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-sm btn-primary" (click)="showVote(vote)"  title="Vote">
+                        Vote
+                    </button>
+
+                    <button type="button" class="btn btn-sm btn-secondary" (click)="showSummary(vote)" title="Summary">
+                        Summary
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ngb-pagination
+        [collectionSize]="totalItems"
+        [(page)]="page"
+        [pageSize]="pageSize"
+        (pageChange)="onPageChange($event)"
+        class="d-flex justify-content-center mt-4">
+    </ngb-pagination>
+
+</div>

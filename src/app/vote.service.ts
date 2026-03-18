@@ -35,4 +35,12 @@ export class VoteService {
     }
     return response.json();
   }
+
+  async getVotes(page=1, pageSize=10): Promise<any> {
+    const response = await fetch(`${this.baseUrl}?page=${page}&pageSize=${pageSize}`);
+    if (!response.ok) {
+      throw new Error('Failed to fetch votes');
+    }
+    return response.json();
+  }
 }
